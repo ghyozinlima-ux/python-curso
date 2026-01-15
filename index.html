@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Curso de Python - Do Básico ao Avançado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+    }
+    header {
+      background: #2b5cff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #2b5cff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1f46c7;
+    }
+    .lesson {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🐍 Curso de Python</h1>
+  <p>Aprenda Python do básico ao avançado</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h2>📘 Módulo 1 – Básico</h2>
+    <p>Variáveis, print, input e tipos de dados</p>
+    <button onclick="showLesson(1)">Começar</button>
+  </div>
+
+  <div class="card lesson" id="lesson1">
+    <h3>Aula 1 – Olá Mundo</h3>
+    <pre>print("Olá, mundo!")</pre>
+    <button onclick="completeLesson(1)">Concluir aula</button>
+  </div>
+
+  <div class="card">
+    <h2>📗 Módulo 2 – Intermediário</h2>
+    <p>Funções, listas, dicionários e loops</p>
+    <button onclick="showLesson(2)">Começar</button>
+  </div>
+
+  <div class="card lesson" id="lesson2">
+    <h3>Aula – Funções</h3>
+    <pre>
+def soma(a, b):
+    return a + b
+    </pre>
+    <button onclick="completeLesson(2)">Concluir aula</button>
+  </div>
+
+  <div class="card">
+    <h2>📕 Módulo 3 – Avançado</h2>
+    <p>POO, arquivos, APIs e projetos</p>
+    <button onclick="showLesson(3)">Começar</button>
+  </div>
+
+  <div class="card lesson" id="lesson3">
+    <h3>Aula – Classes</h3>
+    <pre>
+class Pessoa:
+    def __init__(self, nome):
+        self.nome = nome
+    </pre>
+    <button onclick="completeLesson(3)">Concluir aula</button>
+  </div>
+
+  <div class="card" id="certificado" style="display:none;">
+    <h2>🎓 Certificado</h2>
+    <p>Parabéns! Você concluiu o curso.</p>
+    <button onclick="gerarCertificado()">Baixar certificado (PDF)</button>
+  </div>
+
+</main>
+
+<footer>
+  Projeto educacional • Curso Python (demo)
+</footer>
+
+<script>
+  let completed = 0;
+
+  function showLesson(n) {
+    document.getElementById("lesson" + n).classList.add("active");
+  }
+
+  function completeLesson(n) {
+    completed++;
+    document.getElementById("lesson" + n).style.display = "none";
+
+    if (completed === 3) {
+      document.getElementById("certificado").style.display = "block";
+    }
+
+    alert("Aula concluída!");
+  }
+
+  function gerarCertificado() {
+    alert("Aqui entraria a geração real de PDF com backend ou jsPDF.");
+  }
+</script>
+
+</body>
+</html>
